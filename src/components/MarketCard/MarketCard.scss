@@ -1,0 +1,71 @@
+@import "../../styles/variables";
+
+.market-card {
+  // Default (Dark) styles
+  @include glass(rgba(255, 255, 255, 0.08), 20px); // Daha aydın görünməsi üçün artırıldı
+  border-radius: 20px;
+  padding: 24px;
+  @include flex-between;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08); // Kartın sərhədlərini bəlli edir
+
+  &:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 30px rgba(0, 82, 255, 0.2); // Stronger glow on hover
+    border-color: rgba($primary, 0.5);
+    background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h3 { 
+      margin: 0; 
+      font-size: 15px; 
+      font-weight: 600;
+      color: $text-white; // Main.scss light mode-da bunu override edir
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      span { 
+        color: $text-gray; 
+        font-size: 12px; 
+        font-weight: 500;
+      } 
+    }
+
+    .price { 
+      font-size: 20px; 
+      font-weight: 700; 
+      color: $text-white;
+      letter-spacing: -0.5px;
+      margin-top: 0;
+    }
+  }
+
+  .card-change {
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &.up { 
+      color: $success; 
+      background: rgba($success, 0.12);
+    }
+
+    &.down { 
+      color: $danger; 
+      background: rgba($danger, 0.12);
+    }
+  }
+}

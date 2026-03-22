@@ -1,0 +1,73 @@
+// ==========================================
+// Rəng Palitrası
+// ==========================================
+
+// Əsas Rənglər
+$primary: #0052FF;
+$secondary: #5085ff;
+$success: #0ecb81;
+$danger: #f6465d;
+$text-gray: #848e9c;
+
+// Temalar (Themes)
+
+// Dark Theme
+$dark-bg: #05070a; // Deep Space dark
+$dark-card: rgba(255, 255, 255, 0.02); // Ultra-transparent for glass
+$dark-text: #ffffff;
+$dark-border: rgba(255, 255, 255, 0.05);
+
+// Light Theme
+$light-bg: #f5f7fa;
+$light-card: #ffffff;
+$light-text: #1e2329;
+$light-border: #e0e0e0;
+
+// ==========================================
+// Qlobal Dəyişənlər (Default: Dark Mode)
+// ==========================================
+$bg-main: $dark-bg;   // Əsas arxa fon
+$bg-card: $dark-card; // Kartların arxa fonu
+$text-white: $dark-text; // Əsas mətn rəngi
+
+// ==========================================
+// Layout & Ölçülər
+// ==========================================
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 80px;
+$border-radius: 20px;
+$transition-speed: 0.3s;
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+$mobile: 768px;
+
+// ==========================================
+// Mixins (Köməkçi funksiyalar)
+// ==========================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin glass($bg: rgba(255, 255, 255, 0.03), $blur: 15px) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+// Mobil üçün media query
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}

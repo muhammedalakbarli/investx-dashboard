@@ -1,0 +1,24 @@
+@import "../../styles/variables";
+
+.analytics-card {
+  @include glass(rgba(255, 255, 255, 0.02), 15px);
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-white; // Main theme handles styling via variable mapping
+  }
+
+  canvas {
+    max-height: 300px; // Qrafikin həddindən artıq uzanmasının qarşısını alır
+    width: 100% !important;
+    height: auto !important;
+  }
+}

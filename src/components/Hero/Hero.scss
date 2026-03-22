@@ -1,0 +1,136 @@
+@import "../../styles/variables";
+
+.hero {
+  @include flex-between;
+  padding: 60px 0;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+
+  .hero-content {
+    flex: 1;
+    z-index: 2;
+
+    .badge {
+      background: rgba($primary, 0.1);
+      color: $primary;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba($primary, 0.2);
+      box-shadow: 0 0 10px rgba($primary, 0.2);
+    }
+
+    h1 {
+      font-size: 3.5rem; // Daha böyük və təsirli başlıq
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      letter-spacing: -1.5px; // Tight letter-spacing per requirements
+      
+      span { 
+        color: $primary;
+        background: linear-gradient(120deg, $primary 0%, #00d2ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    p {
+      color: $text-gray;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+
+      button {
+        padding: 14px 32px;
+        border-radius: $border-radius;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+
+        &.btn-primary {
+          background: linear-gradient(135deg, #0052FF 0%, #0035A3 100%);
+          color: white;
+          box-shadow: 0 4px 15px rgba(0, 82, 255, 0.3);
+          border-radius: 50px; // Oval düymə
+          
+          &:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 82, 255, 0.4);
+          }
+        }
+
+        &.btn-outline {
+          background: transparent;
+          border-color: rgba($text-gray, 0.3);
+          color: inherit; // Parent color (main.scss handles theme)
+          
+          &:hover { 
+            border-color: $primary; 
+            color: $primary; 
+            background: rgba($primary, 0.05);
+          }
+        }
+      }
+    }
+  }
+
+  .hero-visual {
+    flex: 1;
+    @include flex-center;
+    position: relative;
+    perspective: 1000px; // For 3D depth
+
+    .abstract-shape {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle at center, $primary, transparent 70%); // Neon glow effect
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: morph 8s ease-in-out infinite;
+    }
+  }
+
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 0;
+    gap: 40px;
+
+    .hero-content {
+      h1 { font-size: 40px; }
+      p { margin: 0 auto 30px; }
+      .hero-btns { justify-content: center; }
+    }
+    
+    .hero-visual .abstract-shape {
+      width: 250px;
+      height: 250px;
+    }
+  }
+}
+
+// Smooth Morphing Animation
+@keyframes morph {
+  0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+  50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+  75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+  100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+}
